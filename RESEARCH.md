@@ -16,9 +16,22 @@ working notes in `docs/notes/`.
 - [Exploration and exploitation](docs/theory/04-exploration-vs-exploitation.md):
   the central trade-off and how to measure it.
 
+## Phase 1, optimisation
+
+- [Search space](docs/theory/10-search-space.md): representation, constraints,
+  neighbourhood, curse of dimensionality.
+- [Objective function](docs/theory/11-objective-function.md): the black-box
+  assumption, landscape properties, evaluation cost.
+- [Local and global optima](docs/theory/12-local-and-global-optima.md): why a
+  local optimum belongs to the neighbourhood rather than to $f$, and basins.
+- [Hill climbing](docs/theory/13-hill-climbing.md): the baseline, its step size,
+  and how it is predicted to fail.
+
+Evidence for this phase is in E-001 and E-002 in `EXPERIMENTS.md`.
+
 ## Reading list
 
-Cited across the Phase 0 notes:
+Cited across the notes so far:
 
 | Work | Used for |
 | --- | --- |
@@ -31,6 +44,10 @@ Cited across the Phase 0 notes:
 | Črepinšek et al., *ACM CSUR* 45(3), 2013 | exploration and exploitation survey |
 | Vazirani, *Approximation Algorithms* (2001) | approximation ratios, PTAS and FPTAS |
 | Fournier-Viger et al., HUIM survey (2019) | groundwork for Phase 6 |
+| Rothlauf, *Representations for Genetic and Evolutionary Algorithms* (2006) | choosing an encoding |
+| Hoos and Stützle, *Stochastic Local Search* (2004) | local optima, basins, hill climbing |
+| Jones and Forrest, fitness-distance correlation (1995) | measuring landscape difficulty |
+| Rechenberg, *Evolutionsstrategie* (1973) | the (1+1) strategy and the 1/5th rule |
 
 Not read yet, queued for the phase that needs them:
 

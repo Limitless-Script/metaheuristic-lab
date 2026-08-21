@@ -103,3 +103,66 @@ separate from analysis (AGENTS.md principle 6).
 
 We would change this if a core algorithm needed a numerical routine that would
 be error-prone to reimplement from scipy.
+
+---
+
+## D-007, Rastrigin is implemented in Phase 1, ahead of the Phase 4 suite
+
+Date: 2026-08-21. Phase: 1. Status: accepted.
+
+The roadmap puts the benchmark suite in Phase 4. Rastrigin is implemented in
+Phase 1 anyway, next to Sphere.
+
+Why: Phase 1 is about local minima, and AGENTS.md principle 2 says every
+implementation needs an experiment. Showing the local minimum problem requires a
+landscape that has more than one. With Sphere alone, "hill climbing gets stuck"
+would be a claim rather than a measurement. Rastrigin is the smallest instrument
+that turns it into one, which is E-001.
+
+This does not pull Phase 4 forward. Phase 4 is the full suite plus the
+methodology for comparing algorithms, not the existence of two functions.
+
+We would change this if a simpler multimodal function would do the same teaching
+job without borrowing from the Phase 4 suite.
+
+---
+
+## D-008, box constraints are handled by clipping
+
+Date: 2026-08-21. Phase: 1. Status: accepted.
+
+A proposal that falls outside `[lower, upper]` is clipped component by component
+back to the boundary, rather than reflected, rejected or wrapped around.
+
+Why: it is the simplest of the four strategies in
+`docs/theory/10-search-space.md`, and on both current benchmarks the optimum is
+in the interior, so clipping cannot flatter the result. Rejecting instead would
+make the evaluation budget ambiguous, since a rejected proposal has still cost
+an evaluation.
+
+We would change this if a benchmark whose optimum lies on a boundary entered the
+suite, because clipping would then concentrate probability exactly where the
+answer is.
+
+---
+
+## D-009, the baseline hill climber uses a fixed step size of 0.1
+
+Date: 2026-08-21. Phase: 1. Status: accepted.
+
+`step_size = 0.1` for the whole run. The sweep from E-002 gets reported next to
+every baseline number instead of replacing it.
+
+Why: E-002 shows there is no value that suits both landscapes. Sphere wants the
+smallest step tested and Rastrigin wants about 1.0, and the gap between them is
+six orders of magnitude on Sphere. Choosing per problem would mean tuning the
+baseline, and a tuned baseline compared against an untuned competitor measures
+tuning effort rather than algorithm quality (`02-metaheuristic.md`).
+
+Declaring one value and publishing the sweep keeps the baseline honest in both
+directions, because Phase 5's adaptive step size then has to beat the best swept
+value rather than the declared one.
+
+We would change this if a defensible problem-independent default appeared, for
+example a step size set as a fraction of the box width rather than an absolute
+number.
