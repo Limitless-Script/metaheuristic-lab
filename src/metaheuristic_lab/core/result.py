@@ -14,8 +14,9 @@ class OptimizationResult:
     The fields follow the experiment checklist in AGENTS.md, so a result can be
     written straight into EXPERIMENTS.md without hunting for missing numbers.
 
-    ``parameters`` holds the settings a run was given, so that the run can be
-    repeated later from the record alone.
+    ``parameters`` holds the settings that went in (step size, budget).
+    ``metrics`` holds diagnostics that came out (acceptance rate). They are kept
+    apart because one is a choice and the other is a measurement.
     """
 
     problem: str
@@ -28,6 +29,7 @@ class OptimizationResult:
     runtime_seconds: float
     parameters: dict[str, Any] = field(default_factory=dict)
     history: list[float] = field(default_factory=list)
+    metrics: dict[str, float] = field(default_factory=dict)
 
     def to_record(self) -> dict[str, Any]:
         """Return a plain dictionary for logging, without the solution vector.
@@ -44,4 +46,5 @@ class OptimizationResult:
             "evaluations": self.evaluations,
             "runtime_seconds": self.runtime_seconds,
             "parameters": self.parameters,
+            "metrics": self.metrics,
         }

@@ -1,4 +1,5 @@
-"""Experiment drivers and result logging.
+"""Running experiments and summarising their results."""
 
-Empty until the matching theory is written up (see AGENTS.md).
-"""
+from metaheuristic_lab.experiments.runner import ExperimentSummary, run_experiment, summarise
+
+__all__ = ["ExperimentSummary", "run_experiment", "summarise"]
